@@ -1,0 +1,18 @@
+# Archivos generados y compilación
+/build
+*/build
+**/build
+/captures
+.externalNativeBuild
+.cxx
+.gradle/
+.kotlin/
+
+# Configuración local y rutas del sistema
+local.properties
+.DS_Store
+
+# Configuraciones de IDEs y editores
+*.iml
+.idea/
+.vscode/
