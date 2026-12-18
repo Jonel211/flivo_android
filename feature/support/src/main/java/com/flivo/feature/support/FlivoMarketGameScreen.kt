@@ -426,7 +426,7 @@ fun FlivoMarketGameDialog(onDismiss: () -> Unit) {
                 }
 
                 // Banner inicio / game over
-                AnimatedVisibility(
+                androidx.compose.animation.AnimatedVisibility(
                     visible = showBanner,
                     enter = scaleIn() + fadeIn(),
                     exit = scaleOut() + fadeOut(),
