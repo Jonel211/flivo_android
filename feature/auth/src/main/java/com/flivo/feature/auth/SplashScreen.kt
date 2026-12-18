@@ -82,7 +82,7 @@ fun SplashScreen(
         contentAlignment = Alignment.Center,
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.White)
+            .background(Color(0xFFB1D8F7))
     ) {
         Box(
             contentAlignment = Alignment.Center,

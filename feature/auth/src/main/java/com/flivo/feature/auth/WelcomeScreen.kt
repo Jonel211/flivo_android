@@ -20,16 +20,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material3.AlertDialog
@@ -90,7 +87,7 @@ fun WelcomeScreen(
 
     val headerFraction by animateFloatAsState(
         targetValue = when (sheetMode) {
-            is AuthSheetMode.Welcome -> 0.40f
+            is AuthSheetMode.Welcome -> 0.45f
             is AuthSheetMode.Login -> 0.36f
             is AuthSheetMode.RecoverPassword -> 0.40f
             is AuthSheetMode.VerifyCode -> 0.40f
@@ -112,15 +109,14 @@ fun WelcomeScreen(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(headerHeight + 28.dp)
+                .height(headerHeight + 16.dp)
         ) {
             Image(
                 painter = painterResource(id = R.drawable.fondo_flivo),
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .offset(y = 8.dp)
+                alignment = Alignment.TopCenter,
+                modifier = Modifier.fillMaxSize()
             )
 
             Row(
@@ -128,13 +124,13 @@ fun WelcomeScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(horizontal = 24.dp, vertical = 12.dp)
+                    .padding(start = 12.dp, end = 24.dp, top = 12.dp, bottom = 12.dp)
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.logo_completo),
                     contentDescription = "Flivo",
                     contentScale = ContentScale.Fit,
-                    modifier = Modifier.height(38.dp)
+                    modifier = Modifier.height(52.dp)
                 )
 
                 Spacer(modifier = Modifier.weight(1f))
@@ -279,77 +275,88 @@ private fun WelcomeSheetContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(horizontal = 32.dp)
-            .padding(top = 20.dp, bottom = 28.dp)
+            .padding(top = 28.dp, bottom = 24.dp)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.widthIn(max = 500.dp)
+            verticalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier
+                .fillMaxSize()
+                .widthIn(max = 500.dp)
         ) {
-            Text(
-                text = "BIENVENIDO",
-                style = poppins(28.sp, FontWeight.Bold),
-                color = Color.White
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "¡Nos alegra tenerte por aquí!",
-                style = poppins(16.sp, FontWeight.Medium),
-                color = Color.White.copy(alpha = 0.9f)
-            )
-            Spacer(modifier = Modifier.height(20.dp))
-
-            Button(
-                onClick = onLogin,
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = WelcomeGold),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
-            ) {
+            // Bloque superior: Título
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "Inicia sesión",
-                    style = poppins(16.sp, FontWeight.Bold),
+                    text = "BIENVENIDO",
+                    style = poppins(28.sp, FontWeight.Bold),
                     color = Color.White
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = "¡Nos alegra tenerte por aquí!",
+                    style = poppins(16.sp, FontWeight.Medium),
+                    color = Color.White.copy(alpha = 0.9f)
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Text(
-                text = "¿No tienes cuenta?",
-                style = poppins(14.sp, FontWeight.Bold),
-                color = Color.White
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Button(
-                onClick = onRegister,
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = WelcomeGold),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp)
+            // Bloque central: Botones
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.fillMaxWidth()
             ) {
+                Button(
+                    onClick = onLogin,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = WelcomeGold),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                ) {
+                    Text(
+                        text = "Inicia sesión",
+                        style = poppins(16.sp, FontWeight.Bold),
+                        color = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(22.dp))
+
                 Text(
-                    text = "Registrate",
-                    style = poppins(16.sp, FontWeight.Bold),
+                    text = "¿No tienes cuenta?",
+                    style = poppins(14.sp, FontWeight.Bold),
                     color = Color.White
                 )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Button(
+                    onClick = onRegister,
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = WelcomeGold),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp)
+                ) {
+                    Text(
+                        text = "Registrate",
+                        style = poppins(16.sp, FontWeight.Bold),
+                        color = Color.White
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(28.dp))
-
+            // Bloque inferior: Escáner QR
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null,
-                    onClick = onOpenScanner
-                )
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onOpenScanner
+                    )
             ) {
                 Icon(
                     imageVector = Icons.Outlined.QrCodeScanner,
